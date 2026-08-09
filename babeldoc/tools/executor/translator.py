@@ -71,7 +71,6 @@ class ExecutorTranslator(BaseTranslator):
         body: dict[str, Any] = {
             "model": self.model,
             "temperature": 0,
-            "max_tokens": 2048,
             "messages": [{"role": "user", "content": text}],
         }
         if rate_limit_params and rate_limit_params.get("request_json_mode"):

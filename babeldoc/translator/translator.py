@@ -217,6 +217,7 @@ class OpenAITranslator(BaseTranslator):
         send_temperature=True,
         reasoning=None,
         thinking=None,
+        max_tokens=None,
     ):
         super().__init__(lang_in, lang_out, ignore_cache)
         self.options = {"temperature": 0}  # 随机采样可能会打断公式标记
@@ -227,6 +228,7 @@ class OpenAITranslator(BaseTranslator):
         #     }
         #     self.add_cache_impact_parameters("reasoning-effort", 'minimal')
         self.reasoning = reasoning
+        self.max_tokens = max_tokens
         self.client = openai.OpenAI(
             base_url=base_url,
             api_key=api_key,
@@ -318,10 +320,12 @@ class OpenAITranslator(BaseTranslator):
                 '{"input": "disable", "output": "disable"}'
             )
         try:
+            request_options = options.copy()
+            if self.max_tokens is not None:
+                request_options["max_tokens"] = self.max_tokens
             response = self.client.chat.completions.create(
                 model=self.model,
-                **options,
-                max_tokens=2048,
+                **request_options,
                 messages=[
                     {
                         "role": "user",
