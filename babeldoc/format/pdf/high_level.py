@@ -644,6 +644,7 @@ def do_translate(
                                     temp_doc.page_count
                                     == split_point.end_page - split_point.start_page + 1
                                 )
+                                temp_doc.close()
 
                                 # Only first part should have watermark
                                 if i > 0:
@@ -666,6 +667,7 @@ def do_translate(
                             except Exception as e:
                                 logger.error(f"Error in part {i}: {e}")
                                 pm.translate_error(e)
+                                original_doc.close()
                                 raise
                             finally:
                                 # Clean up part working directory
@@ -675,6 +677,7 @@ def do_translate(
                         translation_config.watermark_output_mode = (
                             original_watermark_mode
                         )
+                        original_doc.close()
 
                         # Merge results
                         merger = ResultMerger(translation_config)
