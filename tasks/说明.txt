@@ -1,0 +1,6 @@
+  1. 把 PDF 文件放入 tasks/input/ 目录
+  2. 运行:
+  uv run --no-sync python tasks/translate_pdfs.py
+
+  也可以自定义输入/输出目录:
+  uv run --no-sync  python tasks/translate_pdfs.py "D:\pdfs" "D:\translated"

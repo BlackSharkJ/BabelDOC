@@ -1,0 +1,14 @@
+# 敏感配置 (api_key 等), 不入库
+config*.json
+
+# 诊断脚本与临时产物, 不入库
+_*.py
+__pycache__/
+compare/
+done/
+input/
+output/
+bak/
+_test_output/
+_tmp_dump_out/
+_chromium_profile/
