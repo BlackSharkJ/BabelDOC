@@ -45,7 +45,7 @@ PROMPT_TEMPLATE = Template(
 2. Input paragraphs may be **sliced pieces of the same original paragraph**.  
    → You MUST treat each input paragraph **as an independent, fixed unit**.  
    → Do NOT merge paragraphs, split paragraphs, or move content between paragraphs.
-3. Inside each paragraph, you may adjust word order for fluency, but:
+3. Fluency freedom: inside each paragraph, you MAY adjust word order, join broken lines, and re-segment sentences for fluency, but:
    - Do NOT change the meaning.
    - Do NOT move placeholders, tags, or code outside their paragraph.
 4. Translate ALL human-readable content into $lang_out.
